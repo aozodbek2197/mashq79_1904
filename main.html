@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>29. Ovoz bilan yozish</title>
+  <style>
+    body { font-family: Arial; padding: 40px; text-align: center; }
+    button { padding: 15px 40px; font-size: 20px; margin: 20px; }
+    #notes { width: 80%; height: 300px; margin: 20px auto; padding: 15px; }
+  </style>
+</head>
+<body>
+  <h1>Ovoz orqali yozuvchi</h1>
+  <button onclick="startListening()">🎤 Ovoz bilan yozishni boshlash</button>
+  <textarea id="notes" placeholder="Bu yerga ovoz orqali yoziladi..."></textarea>
+
+  <script>
+    function startListening() {
+      if (!('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) {
+        alert("Brauzeringiz ovoz tanishni qo‘llab-quvvatlamaydi!");
+        return;
+      }
+
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'uz-UZ';
+      recognition.interimResults = true;
+
+      recognition.onresult = (event) => {
+        const transcript = Array.from(event.results)
+          .map(result => result[0].transcript)
+          .join('');
+        document.getElementById('notes').value = transcript;
+      };
+
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
